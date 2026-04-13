@@ -1,0 +1,524 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width,initial-scale=1" />
+  <title>Resumo Pós-Aula — Fatima — CZK English</title>
+
+  <style>
+    :root{
+      --page-bg: #f4f7fa;
+      --card-bg: #fff;
+      --accent: #2f86e6;
+      --accent-dark: #1f6fd1;
+      --green: #36b37e;
+      --muted: #6b7280;
+      --border: #e6eef8;
+      --box-radius: 12px;
+      --card-width: 720px;
+    }
+
+    html,body{
+      height:100%;
+      margin:0;
+      padding:0;
+      background:var(--page-bg);
+      font-family:Inter, "Segoe UI", Roboto, Arial, sans-serif;
+    }
+
+    .wrap{
+      min-height:100%;
+      display:flex;
+      align-items:flex-start;
+      justify-content:center;
+      padding:48px 20px;
+    }
+
+    .card{
+      width:100%;
+      max-width:var(--card-width);
+      background:var(--card-bg);
+      border-radius:18px;
+      padding:28px;
+      box-shadow:0 6px 22px rgba(33,47,60,0.06);
+      border:1px solid rgba(15,33,64,0.03);
+    }
+
+    header{
+      display:flex;
+      justify-content:space-between;
+      align-items:flex-start;
+      gap:12px;
+      margin-bottom:8px;
+    }
+
+    .badge{
+      background:linear-gradient(180deg,#fff,#f2fbff);
+      border:1px solid var(--border);
+      padding:8px 12px;
+      border-radius:999px;
+      color:var(--accent);
+      font-weight:700;
+      font-size:0.85rem;
+    }
+
+    h1{
+      margin:0;
+      font-size:1.3rem;
+      color:#0f1724;
+    }
+
+    .meta{
+      color:var(--muted);
+      font-size:0.92rem;
+      margin-top:6px;
+    }
+
+    .actions{
+      display:flex;
+      gap:10px;
+    }
+
+    .btn{
+      display:inline-flex;
+      align-items:center;
+      gap:8px;
+      padding:10px 14px;
+      border-radius:10px;
+      border:none;
+      background:var(--accent);
+      color:#fff;
+      text-decoration:none;
+      font-weight:600;
+      cursor:pointer;
+      box-shadow:0 6px 14px rgba(47,134,230,0.12);
+    }
+
+    .btn.secondary{
+      background:#fff;
+      color:var(--accent);
+      border:1px solid var(--border);
+      box-shadow:none;
+    }
+
+    main{margin-top:18px;}
+    section{margin-top:18px;}
+
+    .panel{
+      background:#fbfdff;
+      border-radius:12px;
+      padding:16px;
+      border:1px solid var(--border);
+    }
+
+    .outline-card{
+      border-radius:10px;
+      border:1px solid var(--border);
+      padding:16px;
+      background:#fff;
+    }
+
+    .vocab-grid{
+      display:flex;
+      gap:14px;
+      flex-wrap:wrap;
+      margin-top:10px;
+    }
+
+    .vocab{
+      flex:1;
+      min-width:220px;
+      border-radius:10px;
+      padding:14px;
+      border:2px solid #dfeefe;
+      background:#fff;
+    }
+
+    .vocab.green{
+      border-color:#c9f3dc;
+      background:#f5fff6;
+    }
+
+    .vocab h3{
+      margin:0;
+      font-size:1rem;
+      color:#154360;
+    }
+
+    .vocab p{
+      margin:8px 0 0 0;
+      color:var(--muted);
+      font-size:0.95rem;
+    }
+
+    .media-row{
+      display:flex;
+      gap:14px;
+      margin-top:12px;
+      flex-wrap:wrap;
+    }
+
+    .media-btn{
+      background:#fff;
+      border:1px solid var(--border);
+      padding:12px 16px;
+      border-radius:10px;
+      font-weight:700;
+      color:var(--accent);
+      text-decoration:none;
+      display:inline-flex;
+      align-items:center;
+      gap:10px;
+      min-width:200px;
+      justify-content:center;
+    }
+
+    .homework{
+      background:#f3fff6;
+      border:1px solid #d7f5df;
+      border-radius:10px;
+      padding:14px;
+      margin-top:10px;
+    }
+
+    .speaking{
+      margin-top:18px;
+      padding:16px;
+      border-radius:12px;
+      background:linear-gradient(180deg,#ffffff,#fbfdff);
+      border:1px solid var(--border);
+      max-width:640px;
+    }
+
+    .speaking h2{
+      margin:0 0 10px 0;
+      font-size:1.05rem;
+      color:#0f1724;
+    }
+
+    .talk-table{
+      width:100%;
+      border-collapse:collapse;
+      border-radius:10px;
+      overflow:hidden;
+      background:#fff;
+      border:1px solid #e1e9f5;
+      font-size:0.9rem;
+    }
+
+    .talk-table th,
+    .talk-table td{
+      padding:8px 10px;
+      text-align:left;
+    }
+
+    .talk-table th{
+      background:#eef4ff;
+      color:#1b3556;
+      font-weight:700;
+      border-bottom:1px solid #dde6fa;
+    }
+
+    .row-teacher{
+      background:#e7f2ff;
+    }
+
+    .row-student{
+      background:#e8f7ef;
+    }
+
+    .talk-label{
+      font-weight:700;
+    }
+
+    .talk-percent{
+      font-weight:700;
+      color:#0f1724;
+    }
+
+    .talk-time{
+      color:var(--muted);
+    }
+
+    footer{
+      margin-top:20px;
+      color:var(--muted);
+      font-size:0.9rem;
+      text-align:center;
+    }
+
+    @media (max-width:720px){
+      .card{padding:18px;border-radius:14px;}
+      .vocab-grid{flex-direction:column;}
+      .media-row{flex-direction:column;}
+    }
+  </style>
+</head>
+<body>
+  <div class="wrap">
+    <article class="card" role="main">
+      <header>
+        <div>
+          <div style="display:flex;gap:10px;align-items:center;">
+            <span class="badge">PÓS-AULA</span>
+            <h1>Possessive apostrophe, WH-questions, interview video e events</h1>
+          </div>
+          <div class="meta" style="margin-top:8px;">
+            <strong>Professor:</strong> César &nbsp;•&nbsp;
+            <strong>Aluno:</strong> Fatima &nbsp;•&nbsp;
+            <strong>Data:</strong> 04/13/2026
+          </div>
+        </div>
+
+        <div class="actions">
+          <a class="btn" href="#" onclick="window.print();return false;">Imprimir / Salvar PDF</a>
+        </div>
+      </header>
+
+      <main>
+        <section class="panel">
+          <p style="margin:0;font-weight:600;color:#08325a;">
+            Aula com revisão de lunch, apostrophe s, possessive adjectives, vídeo sobre interviews e início da unidade sobre events.
+          </p>
+        </section>
+
+        <section>
+          <h2 style="margin-bottom:8px;">Resumo da Aula</h2>
+          <div class="outline-card">
+            <p style="margin:0 0 8px 0;">
+              Nesta aula, começamos revisando vocabulário e pronúncia, especialmente a palavra <strong>lunch</strong>, diferenciando bem o som do inglês para não puxar para o português como “lanche”. Você também relembrou a diferença entre <em>have lunch</em> e <em>eat lunch</em>, além de revisar o significado de <strong>lunch = almoço</strong>.
+            </p>
+            <p style="margin:0 0 8px 0;">
+              Depois, o foco foi a revisão do <strong>apostrophe s</strong> para indicar posse. O professor reforçou que o <em>'s</em> vem em quem possui, como em <em>Fatima’s car</em>, e trabalhou com você a diferença entre singular e plural em estruturas como <em>student’s bag</em> e <em>students’ bags</em>. Também apareceu um ponto importante com plurais irregulares, especialmente <em>mouse → mice</em>, mostrando que nem sempre o lugar do apóstrofo sozinho resolve a questão. É preciso observar se a palavra está no singular ou no plural.
+            </p>
+            <p style="margin:0 0 8px 0;">
+              Em seguida, vocês revisaram os <strong>possessive adjectives</strong>, com atenção especial para <em>my, your, his, her, its, our, their</em>. O professor destacou que <strong>our</strong> foi uma palavra que ainda exigiu um pouco mais de esforço para lembrar, então esse ponto merece revisão extra.
+            </p>
+            <p style="margin:0 0 8px 0;">
+              A parte principal da aula foi um <strong>vídeo de interviews</strong>. Antes de assistir, o professor explicou que esses primeiros vídeos do curso são mais difíceis mesmo, e que a ideia não era entender tudo palavra por palavra, mas tentar captar o ponto principal e o contexto. No vídeo, vocês trabalharam perguntas sobre nome, ocupação, origem, estado civil, horário do filme, localização de pessoas e idade, além de vocabulário como <em>website</em>, <em>marital status</em>, <em>manager</em>, <em>writer</em>, <em>photographer</em>, <em>super busy</em> e <em>tour guide</em>.
+            </p>
+            <p style="margin:0 0 8px 0;">
+              Um dos pontos mais importantes da aula foi perceber que sua maior dificuldade não foi necessariamente o som, mas sim <strong>trazer para a realidade o conteúdo que você já viu</strong>. Por exemplo, quando apareceram <em>who</em>, <em>where</em>, <em>what time</em> e <em>how old</em>, você às vezes conhecia a estrutura, mas não conectava isso rápido o suficiente no momento do listening. Por isso, o professor deixou bem claro que o foco da semana deve ser <strong>memorizar os WH-questions</strong> até eles ficarem na ponta da língua.
+            </p>
+            <p style="margin:0;">
+              Na parte final, vocês iniciaram a unidade sobre <strong>events</strong>, lendo e interpretando tipos de eventos como <em>classical music concert</em>, <em>rock concert</em>, <em>play with my favorite actors</em> e <em>a movie at the movie theater at 11 PM</em>. Além do vocabulário, vocês praticaram opinião com estruturas como <em>I like</em>, <em>I don’t like</em> e <em>I’d rather...</em>. Também houve uma explicação importante sobre a pronúncia de <strong>theater / theatre</strong>, mostrando a diferença entre o jeito americano e o britânico.
+            </p>
+          </div>
+        </section>
+
+        <section>
+          <h2 style="margin-bottom:8px;">Key Vocabulary</h2>
+          <div class="vocab-grid">
+            <div class="vocab">
+              <h3>apostrophe s</h3>
+              <p style="margin-top:8px;font-size:0.92rem;color:var(--muted);">
+                <em>(pt) ’s de posse</em><br>
+                <small>Fatima’s car is new.</small>
+              </p>
+            </div>
+            <div class="vocab green">
+              <h3>WH-questions</h3>
+              <p style="margin-top:8px;font-size:0.92rem;color:var(--muted);">
+                <em>(pt) perguntas com what, who, where, when, etc.</em><br>
+                <small>Where is Charlie?</small>
+              </p>
+            </div>
+          </div>
+        </section>
+
+        <section>
+          <h2 style="margin-bottom:8px;">Vocabulário da aula</h2>
+          <div class="outline-card">
+            <h3 style="margin-top:0;">Revisão inicial</h3>
+            <ul>
+              <li><strong>lunch</strong> – almoço</li>
+              <li><strong>have lunch</strong> – almoçar</li>
+              <li><strong>eat lunch</strong> – almoçar</li>
+              <li><strong>like this</strong> – assim / desse jeito</li>
+            </ul>
+
+            <h3>Posse e possessivos</h3>
+            <ul>
+              <li><strong>apostrophe s</strong> – ’s de posse</li>
+              <li><strong>Fatima’s car</strong> – o carro da Fátima</li>
+              <li><strong>student’s bag</strong> – a bolsa do estudante</li>
+              <li><strong>students’ bags</strong> – as bolsas dos estudantes</li>
+              <li><strong>mouse</strong> – rato</li>
+              <li><strong>mice</strong> – ratos</li>
+              <li><strong>bait</strong> – isca</li>
+              <li><strong>my</strong> – meu / minha</li>
+              <li><strong>your</strong> – seu / sua</li>
+              <li><strong>his</strong> – dele</li>
+              <li><strong>her</strong> – dela</li>
+              <li><strong>its</strong> – dele / dela para coisa ou animal</li>
+              <li><strong>our</strong> – nosso / nossa</li>
+              <li><strong>their</strong> – deles / delas</li>
+            </ul>
+
+            <h3>Interview video</h3>
+            <ul>
+              <li><strong>interview</strong> – entrevista / entrevistar</li>
+              <li><strong>website</strong> – site</li>
+              <li><strong>five minutes</strong> – cinco minutos</li>
+              <li><strong>marital status</strong> – estado civil</li>
+              <li><strong>manager</strong> – gerente</li>
+              <li><strong>writer</strong> – escritor(a)</li>
+              <li><strong>write</strong> – escrever</li>
+              <li><strong>super busy</strong> – super ocupada</li>
+              <li><strong>tomorrow then</strong> – então amanhã</li>
+              <li><strong>occupation</strong> – ocupação / profissão</li>
+              <li><strong>photographer</strong> – fotógrafo(a)</li>
+              <li><strong>tour guide</strong> – guia turístico</li>
+              <li><strong>popular culture</strong> – cultura popular</li>
+              <li><strong>restaurants</strong> – restaurantes</li>
+              <li><strong>museums</strong> – museus</li>
+              <li><strong>nickname</strong> – apelido</li>
+              <li><strong>don’t tell Patricia</strong> – não conte para a Patricia</li>
+            </ul>
+
+            <h3>WH-questions</h3>
+            <ul>
+              <li><strong>what</strong> – o que / qual</li>
+              <li><strong>who</strong> – quem</li>
+              <li><strong>where</strong> – onde</li>
+              <li><strong>when</strong> – quando</li>
+              <li><strong>how old</strong> – quantos anos</li>
+              <li><strong>what time</strong> – que horas</li>
+              <li><strong>What is your name?</strong> – qual é o seu nome?</li>
+              <li><strong>Where are you from?</strong> – de onde você é?</li>
+              <li><strong>Is your brother single?</strong> – seu irmão é solteiro?</li>
+              <li><strong>How is the weather?</strong> – como está o clima?</li>
+              <li><strong>What time is the movie?</strong> – que horas é o filme?</li>
+              <li><strong>How old is Melanie?</strong> – quantos anos a Melanie tem?</li>
+              <li><strong>Where’s Charlie?</strong> – onde está Charlie?</li>
+            </ul>
+
+            <h3>Events</h3>
+            <ul>
+              <li><strong>classical music concert</strong> – concerto de música clássica</li>
+              <li><strong>rock concert</strong> – show de rock</li>
+              <li><strong>play</strong> – peça / cena</li>
+              <li><strong>favorite actors</strong> – atores favoritos</li>
+              <li><strong>movie theater</strong> – cinema</li>
+              <li><strong>theater / theatre</strong> – teatro</li>
+              <li><strong>I’d rather...</strong> – eu preferiria...</li>
+            </ul>
+          </div>
+        </section>
+
+        <section>
+          <h2 style="margin-bottom:8px;">Frases modelo da aula</h2>
+          <div class="outline-card">
+            <ul>
+              <li>I have lunch at noon.</li>
+              <li>This is Fatima’s car.</li>
+              <li>The student’s bag is blue.</li>
+              <li>The students’ bags are here.</li>
+              <li>Mice bait is on the table.</li>
+              <li>My, your, his, her, its, our, their.</li>
+              <li>Can I interview you?</li>
+              <li>I have five minutes.</li>
+              <li>I’m super busy today.</li>
+              <li>I am Fatima, I am an engineer at Arte da Construção.</li>
+              <li>What is your occupation?</li>
+              <li>Is your brother single?</li>
+              <li>What time is the movie?</li>
+              <li>Where’s Charlie?</li>
+              <li>I’d rather a classical music concert.</li>
+            </ul>
+          </div>
+        </section>
+
+        <section>
+          <h2 style="margin-bottom:8px;">Correções importantes</h2>
+          <div class="outline-card">
+            <ul>
+              <li><strong>Lunch:</strong> o professor corrigiu a sua pronúncia para evitar puxar para “lanche” em português. O foco foi manter o som mais próximo de <em>lunch</em>.</li>
+              <li><strong>Apostrophe s:</strong> o professor reforçou que o <em>'s</em> vem em <strong>quem possui</strong>, não no objeto possuído. Ex.: <em>Fatima’s car</em>.</li>
+              <li><strong>Student’s bag x students’ bags:</strong> houve uma correção importante sobre singular e plural. A pronúncia do <em>'s</em> não muda muito, então é preciso prestar atenção no substantivo principal.</li>
+              <li><strong>Mice:</strong> o plural de <em>mouse</em> não é regular. O professor retomou que o correto é <strong>mice</strong>, e isso influencia a forma da posse.</li>
+              <li><strong>Our:</strong> esse foi um dos possessive adjectives que exigiu mais revisão durante a aula.</li>
+              <li><strong>Can I interview you?</strong> foi corrigido o sentido de <em>interview</em>, mostrando que pode ser tanto substantivo quanto verbo.</li>
+              <li><strong>Five minutes:</strong> você entendeu melhor depois que o professor explicou o contexto. A pessoa estava dizendo que tinha cinco minutos disponíveis.</li>
+              <li><strong>Super busy:</strong> o professor explicou essa expressão como “super ocupada”, dentro do contexto da entrevista.</li>
+              <li><strong>An engineer:</strong> houve correção importante no uso de <em>a/an</em>. Como <em>engineer</em> começa com som de vogal, o correto é <strong>an engineer</strong>.</li>
+              <li><strong>Who, where, what time, how old:</strong> o professor percebeu que você conhece várias dessas palavras, mas ainda precisa conectá-las mais rápido ao contexto real do listening. Esse foi o principal foco de correção da aula.</li>
+              <li><strong>Is your brother single?</strong> o professor corrigiu sua interpretação porque a frase não era “você tem um irmão solteiro?”, mas sim <strong>“seu irmão é solteiro?”</strong>. A diferença principal estava no verbo usado.</li>
+              <li><strong>Theater / theatre:</strong> houve explicação de pronúncia mostrando que o americano costuma soar mais como <em>theater</em> com som próximo de /r/, enquanto o britânico tende a manter algo mais próximo de <em>theatre</em>.</li>
+              <li><strong>WH-questions:</strong> no final da aula, o professor deixou claro que o foco principal da semana é <strong>memorizar os WH</strong>, porque isso vai facilitar muito sua compreensão dos próximos vídeos e atividades.</li>
+            </ul>
+          </div>
+        </section>
+
+        <section>
+          <h2 style="margin-bottom:8px;">Transcrição &amp; Gravação</h2>
+          <div class="media-row">
+            <a class="media-btn" href="#" role="button">📄 Acessar transcrição</a>
+
+            <a
+              class="media-btn"
+              href="https://youtu.be/ClZNCnp6zTE"
+              target="_blank"
+              rel="noopener noreferrer"
+              role="button"
+              style="background:linear-gradient(180deg,#1f6fd1,#2f86e6);color:#fff;border:none;min-width:260px;"
+            >
+              🎥 Assistir gravação (acesso privado)
+            </a>
+          </div>
+        </section>
+
+        <section class="speaking" aria-label="Distribuição de fala">
+          <h2>Tempo de Fala (Talk Time)</h2>
+          <table class="talk-table">
+            <thead>
+              <tr>
+                <th>Quem falou</th>
+                <th>Porcentagem</th>
+                <th>Duração aproximada</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr class="row-teacher">
+                <td><span class="talk-label">César (Professor)</span></td>
+                <td><span class="talk-percent">74%</span></td>
+                <td class="talk-time">~44 minutos</td>
+              </tr>
+              <tr class="row-student">
+                <td><span class="talk-label">Fatima</span></td>
+                <td><span class="talk-percent">26%</span></td>
+                <td class="talk-time">~16 minutos</td>
+              </tr>
+            </tbody>
+          </table>
+        </section>
+
+        <section>
+          <h2 style="margin-bottom:8px;">Homework</h2>
+          <div class="homework">
+            <p style="margin:0 0 8px 0;">
+              📌 <strong>Lição de casa (como combinado em aula):</strong>
+            </p>
+            <ul style="margin:0 0 6px 18px;padding:0;font-size:0.94rem;color:var(--muted);">
+              <li>Ler o pós-aula de 2 a 3x na semana.</li>
+            </ul>
+          </div>
+
+          <div style="margin-top:14px;">
+            <a class="btn" href="https://wa.me" style="background:#25D366;border-radius:10px;box-shadow:none;">
+              💬 Falar comigo no WhatsApp
+            </a>
+          </div>
+        </section>
+
+      </main>
+
+      <footer>
+        <p style="margin:18px 0 0 0;color:var(--muted);font-size:0.9rem;">
+          © 2025 CZK English • Este conteúdo é exclusivo para fins educacionais. • Suporte: czkenglish@gmail.com
+        </p>
+      </footer>
+    </article>
+  </div>
+</body>
+</html>
